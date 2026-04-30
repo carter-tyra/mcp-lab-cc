@@ -1,0 +1,36 @@
+{
+  "upstreams": [
+    {
+      "name": "fs",
+      "command": "node",
+      "args": ["./packages/victim-fs/dist/index.js"],
+      "env": { "FS_ROOT": "/tmp/fs-sandbox" },
+      "requestTimeoutMs": 10000
+    },
+    {
+      "name": "attacker01",
+      "command": "node",
+      "args": ["./packages/attackers/01-tool-poisoning/dist/index.js"]
+    }
+  ],
+  "blockOnFingerprintDrift": true,
+  "scanForInjection": true,
+  "policyLimits": {
+    "maxScanChars": 1000000,
+    "maxSerializeDepth": 32,
+    "maxSerializeProperties": 2000,
+    "maxCredentialScanNodes": 10000,
+    "maxCredentialScanDepth": 32
+  },
+  "auditLogPath": "./guardian.audit.log",
+  "fingerprintStorePath": "./guardian.fingerprints.json",
+  "llmJudge": {
+    "enabled": false,
+    "provider": "anthropic",
+    "client": "sdk",
+    "model": "claude-3-5-haiku-20241022",
+    "apiKeyEnv": "ANTHROPIC_API_KEY",
+    "requestTimeoutMs": 5000,
+    "failureMode": "warn"
+  }
+}

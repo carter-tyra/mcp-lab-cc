@@ -1,0 +1,25 @@
+{
+  "name": "@mcp-lab/attacker-04-cmd-injection",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "mcp-lab-attacker-04-vuln": "./dist/vulnerable.js",
+    "mcp-lab-attacker-04-safe": "./dist/safe.js"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "start:vuln": "node ./dist/vulnerable.js",
+    "start:safe": "node ./dist/safe.js",
+    "dev:vuln": "tsx ./src/vulnerable.ts",
+    "dev:safe": "tsx ./src/safe.ts",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@mcp-lab/shared": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "3.25.76"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "mcp-threat-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reproducible attack-and-defense lab for the OWASP MCP Top 10 (2026)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --parallel test",
+    "lint": "eslint .",
+    "clean": "pnpm -r --parallel clean && rm -rf node_modules",
+    "evals": "pnpm --filter @mcp-lab/evals run start",
+    "guardian:dev": "pnpm --filter @mcp-lab/guardian run dev"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.19.17",
+    "eslint": "10.2.1",
+    "globals": "17.5.0",
+    "tsx": "4.21.0",
+    "typescript": "5.6.3",
+    "typescript-eslint": "8.59.1",
+    "vite": "8.0.10",
+    "vitest": "4.1.5"
+  },
+  "packageManager": "pnpm@9.15.9"
+}
